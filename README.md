@@ -9,7 +9,15 @@ Multilingual conversational AI, real-time voice interaction, document & image in
 </div>
 
 ---
+## Application Preview
 
+| Home | AI Assistant |
+| :---: | :---: |
+| <img src="assets/Home.png" alt="Home Page" width="420" /> | <img src="assets/AI Assistant.png" alt="AI Assistant Page" width="420" /> |
+
+| India Services | Knowledge Base |
+| :---: | :---: |
+| <img src="assets/India Services.png" alt="India Services Page" width="420" /> | <img src="assets/Knowledge Base.png" alt="Knowledge Base Page" width="420" /> |
 ## ✨ What SAARTHI AI Can Do
 
 | Capability | Description | Powered By |

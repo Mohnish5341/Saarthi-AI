@@ -221,7 +221,6 @@ ollama list
 | `DELETE` | `/api/delete-document` | Delete a document from MySQL & ChromaDB |
 
 ---
-
 ## 🗂️ Project Layout
 
 ```text
@@ -239,6 +238,9 @@ Sarthi/
 ├── config/
 │   ├── client.py                      # Sarvam client setup
 │   └── mysql_db.py                    # MySQL connection & DB helpers
+├── files/
+│   ├── multilingual_doc.pdf           # Sample multilingual PDF
+│   └── sample_rag.pdf                 # Sample RAG test PDF
 ├── service/
 │   ├── document_intelligence.py       # Document AI / parsing logic
 │   ├── image_text.py                  # Image OCR / vision text extraction

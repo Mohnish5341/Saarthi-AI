@@ -226,13 +226,46 @@ ollama list
 
 ```text
 Sarthi/
-├── agent/              # LangChain + Sarvam chat agent (`chat.py`)
-├── chromadb/           # Persistent ChromaDB vector indexes
-├── config/             # Sarvam & MySQL connection helpers (`client.py`, `mysql_db.py`)
-├── files/              # Sample PDFs for testing (`multilingual_doc.pdf`, `sample_rag.pdf`)
-├── service/            # Doc AI, OCR, STT, TTS & RAG utilities
-├── sql_bkp/            # MySQL DDL script (`all_tables.sql`)
-├── static/             # CSS stylesheets & client-side JavaScript
-├── templates/          # Jinja2 HTML templates
-├── app.py              # Flask routes
+├── agent/
+│   └── chat.py                        # LangChain + Sarvam chat agent
+├── assets/
+│   ├── AI Assistant.png               # UI screenshot
+│   ├── Home.png                       # UI screenshot
+│   ├── India Services.png             # UI screenshot
+│   └── Knowledge Base.png             # UI screenshot
+├── chromadb/                          # Persistent ChromaDB vector store (local/ignored)
+│   └── public/
+│       └── chroma.sqlite3
+├── config/
+│   ├── client.py                      # Sarvam client setup
+│   └── mysql_db.py                    # MySQL connection & DB helpers
+├── service/
+│   ├── document_intelligence.py       # Document AI / parsing logic
+│   ├── image_text.py                  # Image OCR / vision text extraction
+│   ├── speech_to_text.py              # STT service (`saaras:v4`)
+│   ├── test.py                        # Service test script
+│   └── text_speech.py                 # TTS service (`bulbul:v3`)
+├── sql_bkp/
+│   └── all_tables.sql                 # MySQL DDL / table definitions
+├── static/
+│   ├── css/                           # Page stylesheets
+│   └── js/
+│       ├── ai_assistant.js
+│       ├── home.js
+│       ├── index.js
+│       ├── india_services.js
+│       └── knowledge_base.js
+├── templates/
+│   ├── ai_assistant.html
+│   ├── home.html
+│   ├── index.html
+│   ├── india_services.html
+│   ├── knowledge_base.html
+│   └── login.html
+├── .env                               # Local secrets (ignored in Git)
+├── .gitignore                         # Git ignore rules
+├── app.py                             # Flask application entry point & routes
+├── README.md                          # Project overview & setup guide
+├── requirement.txt                    # Python package dependencies
+└── SOLUTION_DESIGN.md                 # Architecture & page-level design doc
 ```

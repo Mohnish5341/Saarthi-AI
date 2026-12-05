@@ -9,8 +9,6 @@ Multilingual conversational AI, real-time voice interaction, document & image in
 </div>
 
 ---
----
-
 ## Application Preview
 
 <div align="center">

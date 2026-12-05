@@ -11,9 +11,9 @@ Multilingual conversational AI, real-time voice interaction, document & image in
 ---
 ## Application Preview
 
-<div align="center">
-  <video src="assets/Screen Recording.mp4" controls width="860"></video>
-</div>
+
+https://github.com/user-attachments/assets/36507fcc-e2d7-4dd8-8e80-dcc47ebe628b
+
 
 | Home | AI Assistant |
 | :---: | :---: |

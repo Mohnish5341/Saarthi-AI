@@ -1,0 +1,113 @@
+{% extends "index.html" %}
+{% block page_title %}
+Knowledge Base
+{% endblock %}
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/knowledge_base.css') }}">
+{% endblock %}
+{% block content %}
+<div class="knowledge-page">
+    <div class="knowledge-intro">
+        <div class="section-label">
+            RAG KNOWLEDGE BASE
+        </div>
+        <h1>
+            Your private knowledge layer.
+        </h1>
+        <p>
+            Upload documents, chunk them,
+            create embeddings and store
+            them in ChromaDB for retrieval.
+        </p>
+    </div>
+    <div class="knowledge-layout">
+        <div class="knowledge-upload-card">
+            <input
+                type="file"
+                id="knowledgeFiles"
+                hidden
+                multiple
+                accept=".pdf,.jpg,.jpeg,.png,.zip"
+            >
+            <label for="knowledgeFiles"
+                   class="knowledge-drop-zone">
+                <div class="knowledge-plus">
+                    +
+                </div>
+                <strong>
+                    Add documents
+                </strong>
+                <span>
+                    Build your RAG knowledge base
+                </span>
+                <small>
+                    PDF, JPG, JPEG, PNG, ZIP
+                </small>
+            </label>
+        </div>
+        <div class="documents-card">
+            <div class="documents-header">
+                <div>
+                    <h3>
+                        Documents
+                    </h3>
+                    <p>
+                        Your indexed knowledge sources
+                    </p>
+                </div>
+                <span id="documentCount">
+                    0 documents
+                </span>
+            </div>
+            <div id="documentList"
+                 class="document-list">
+                <div class="empty-documents">
+                    <div>
+                        ◈
+                    </div>
+                    <strong>
+                        No documents yet
+                    </strong>
+                    <p>
+                        Add documents to start
+                        building your RAG knowledge base.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="rag-flow-card">
+        <span>
+            Document
+        </span>
+        <b>
+            →
+        </b>
+        <span>
+            Chunking
+        </span>
+        <b>
+            →
+        </b>
+        <span>
+            Ollama Embeddings
+        </span>
+        <b>
+            →
+        </b>
+        <span>
+            ChromaDB
+        </span>
+        <b>
+            →
+        </b>
+        <span>
+            Semantic Search
+        </span>
+    </div>
+</div>
+{% endblock %}
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/knowledge_base.js') }}"></script>
+{% endblock %}

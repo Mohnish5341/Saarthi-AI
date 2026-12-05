@@ -1,0 +1,425 @@
+.knowledge-page {
+
+    padding: 45px 6%;
+
+    max-width: 1150px;
+
+    margin: auto;
+
+}
+
+.knowledge-intro h1 {
+
+    color: var(--navy);
+
+    font-size: 40px;
+
+    margin: 8px 0 12px;
+
+}
+
+.knowledge-intro p {
+
+    color: var(--muted);
+
+}
+
+.knowledge-layout {
+
+    display: grid;
+
+    grid-template-columns: 330px 1fr;
+
+    gap: 18px;
+
+    margin-top: 30px;
+
+}
+
+.knowledge-upload-card {
+
+    background: white;
+
+    border: 1px solid var(--line);
+
+    border-radius: 16px;
+
+    padding: 16px;
+
+}
+
+.documents-card {
+
+    background: white;
+
+    border: 1px solid var(--line);
+
+    border-radius: 16px;
+
+    padding: 16px;
+
+    max-height: 300px;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+}
+
+.knowledge-drop-zone {
+
+    min-height: 260px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    border: 2px dashed #ddd3c5;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+}
+
+.knowledge-plus {
+
+    width: 55px;
+
+    height: 55px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 14px;
+
+    background: var(--soft-saffron);
+
+    color: var(--saffron-dark);
+
+    font-size: 30px;
+
+}
+
+.knowledge-drop-zone strong {
+
+    margin-top: 15px;
+
+    color: var(--navy);
+
+}
+
+.knowledge-drop-zone span {
+
+    margin-top: 5px;
+
+    color: var(--muted);
+
+}
+
+.knowledge-drop-zone small {
+
+    margin-top: 10px;
+
+    color: #999;
+
+}
+
+.documents-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.documents-header h3 {
+
+    margin: 0;
+
+    color: var(--navy);
+
+}
+
+.documents-header p {
+
+    margin: 5px 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+.documents-header > span {
+
+    font-size: 12px;
+
+    color: var(--green-dark);
+
+    background: var(--soft-green);
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    white-space: nowrap;
+
+}
+
+.document-list {
+
+    margin-top: 15px;
+
+}
+
+.empty-documents {
+
+    min-height: 210px;
+
+    display: grid;
+
+    place-items: center;
+
+    align-content: center;
+
+    text-align: center;
+
+    color: var(--muted);
+
+}
+
+.empty-documents > div {
+
+    font-size: 35px;
+
+    color: #bbb;
+
+}
+
+.empty-documents strong {
+
+    color: var(--navy);
+
+}
+
+.empty-documents p {
+
+    max-width: 350px;
+
+    font-size: 13px;
+
+}
+
+.kb-document-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    border-bottom: 1px solid var(--line);
+
+    font-size: 14px;
+
+}
+
+.kb-document-row span:first-child {
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+}
+
+.kb-delete {
+
+    color: #b43c3c;
+
+    background: #fff1f1;
+
+    border-radius: 7px;
+
+    padding: 6px 9px;
+
+    border: none;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+}
+
+.rag-flow-card {
+
+    margin-top: 18px;
+
+    background: var(--navy);
+
+    color: white;
+
+    padding: 18px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    justify-content: space-around;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-size: 13px;
+
+}
+
+.rag-flow-card b {
+
+    color: var(--saffron);
+
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .knowledge-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .knowledge-page {
+
+        padding: 30px 20px;
+
+    }
+
+    .knowledge-intro h1 {
+
+        font-size: 30px;
+
+    }
+
+    .knowledge-intro p {
+
+        font-size: 14px;
+
+    }
+
+    .knowledge-layout {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        margin-top: 20px;
+
+    }
+
+    .knowledge-upload-card {
+
+        width: 100%;
+
+        box-sizing: border-box;
+
+    }
+
+    .knowledge-drop-zone {
+
+        min-height: 200px;
+
+    }
+
+    .documents-card {
+
+        width: 100%;
+
+        max-height: none;
+
+        overflow-y: visible;
+
+        box-sizing: border-box;
+
+    }
+
+    .documents-header {
+
+        align-items: flex-start;
+
+    }
+
+    .documents-header h3 {
+
+        font-size: 18px;
+
+    }
+
+    .documents-header p {
+
+        font-size: 12px;
+
+    }
+
+    .document-list {
+
+        margin-top: 10px;
+
+    }
+
+    .kb-document-row {
+
+        padding: 10px 5px;
+
+    }
+
+    .rag-flow-card {
+
+        margin-top: 15px;
+
+        padding: 15px 10px;
+
+        font-size: 12px;
+
+        text-align: center;
+
+    }
+
+}

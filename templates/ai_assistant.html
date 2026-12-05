@@ -1,0 +1,304 @@
+{% extends "index.html" %}
+
+{% block page_title %}
+AI Assistant
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ai_assistant.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="assistant-page">
+
+    <div class="assistant-intro">
+
+        <div>
+
+            <div class="section-label">
+                AI ASSISTANT
+            </div>
+
+            <h1>
+                How can I help you?
+            </h1>
+
+            <p>
+                Ask questions in English or an Indian language.
+            </p>
+
+        </div>
+
+
+        <div class="assistant-controls">
+
+            <button id="newConversationBtn"
+                    class="new-conversation-btn"
+                    type="button">
+                ＋ New conversation
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="chat-container">
+
+
+        <!-- ==========================================
+             CHAT HEADER
+             ========================================== -->
+
+        <div class="chat-header">
+
+            <div class="chat-agent">
+
+                <div class="agent-avatar">
+                    S
+                </div>
+
+                <div>
+
+                    <strong>
+                        SAARTHI
+                    </strong>
+
+                    <span>
+                        AI Assistant
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="chat-status">
+
+                <span></span>
+
+                Online
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             CHAT MESSAGES
+             ========================================== -->
+
+        <div class="chat-messages"
+             id="chatMessages">
+
+            <div class="message assistant-message">
+
+                <div class="message-avatar">
+                    S
+                </div>
+
+                <div class="message-bubble">
+                    Namaste! 🙏 I am SAARTHI. How can I help you today?
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             CHAT FORM
+             ========================================== -->
+
+        <form class="chat-form"
+              id="chatForm">
+
+
+<!-- ======================================
+     VOICE INPUT
+     ====================================== -->
+
+<button type="button"
+        id="voiceButton"
+        class="chat-icon-button"
+        title="Voice input">
+
+    🎙
+
+</button>
+
+
+<!-- ======================================
+     KNOWLEDGE BASE / RAG
+     ====================================== -->
+
+<button type="button"
+        id="attachmentButton"
+        class="chat-icon-button"
+        title="Knowledge Base">
+
+    🗄️
+
+</button>
+
+
+<!-- ======================================
+     COMPLETE FILE UPLOAD
+     ====================================== -->
+
+<button type="button"
+        id="fileUploadButton"
+        class="chat-icon-button"
+        title="Upload documents">
+
+    📄
+
+</button>
+
+<input type="file"
+       id="chatFile"
+       hidden
+       multiple
+       accept=".pdf,.zip">
+
+
+<!-- ======================================
+     IMAGE UPLOAD
+     ====================================== -->
+
+<button type="button"
+        id="imageButton"
+        class="chat-icon-button"
+        title="Upload images">
+
+    🖼
+
+</button>
+
+<input type="file"
+       id="imageFile"
+       hidden
+       multiple
+       accept=".jpg,.jpeg,.png">
+
+
+            <!-- ======================================
+                 TEXT INPUT
+                 ====================================== -->
+
+            <div class="chat-input-wrapper">
+
+                <input type="text"
+                       id="chatInput"
+                       placeholder="Type your question..."
+                       autocomplete="off">
+
+
+                <!-- ==================================
+                     VOICE WAVEFORM
+                     ================================== -->
+
+                <div id="voiceWave"
+                     class="voice-wave">
+
+                    <!-- bars created by JS -->
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================================
+                 PROCESSING INDICATOR
+                 ====================================== -->
+
+            <div id="processingIndicator"
+                 class="processing-indicator">
+
+                <span>
+                    Processing
+                </span>
+
+                <span class="processing-dots">
+
+                    <span>.</span>
+                    <span>.</span>
+                    <span>.</span>
+
+                </span>
+
+            </div>
+
+
+            <!-- ======================================
+                 SEND
+                 ====================================== -->
+
+            <button type="submit"
+                    class="send-button">
+
+                Send ↑
+
+            </button>
+
+        </form>
+
+
+        <!-- ==========================================
+             ATTACHMENT / FILE / IMAGE PREVIEW
+             ========================================== -->
+
+        <div id="attachmentPreview"
+             class="attachment-preview">
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==============================================
+         QUICK ACTIONS
+         ============================================== -->
+
+    <div class="quick-actions">
+
+        <button data-prompt="What government schemes am I eligible for?">
+
+            🏛 Government schemes
+
+        </button>
+
+
+        <button data-prompt="Help me understand this document">
+
+            📄 Understand document
+
+        </button>
+
+
+        <button data-prompt="Help me find career opportunities">
+
+            💼 Jobs & career
+
+        </button>
+
+
+        <button data-prompt="Search my knowledge base">
+
+            ◈ Search knowledge
+
+        </button>
+
+    </div>
+
+
+</div>
+{% endblock %}
+
+
+{% block page_js %}
+
+<script src="{{ url_for('static', filename='js/ai_assistant.js') }}"></script>
+
+{% endblock %}

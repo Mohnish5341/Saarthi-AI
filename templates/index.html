@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAARTHI AI</title>
+    <!-- ==========================================
+         SHARED CSS
+         ========================================== -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <!-- ==========================================
+         PAGE SPECIFIC CSS
+         Child templates will inject CSS here
+         ========================================== -->
+    {% block page_css %}
+    {% endblock %}
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- ==========================================
+         SIDEBAR
+         ========================================== -->
+        <aside id="sidebar">
+            <!-- BRAND -->
+            <div class="brand">
+                <b>S</b>
+                <span>
+                    <strong>SAARTHI</strong>
+                    <small>
+                        AI for Bharat
+                    </small>
+                </span>
+            </div>
+            <!-- NEW CONVERSATION -->
+            <!-- <a href="{{ url_for('ai_assistant') }}"
+           class="new">
+            ＋ New conversation
+        </a> -->
+            <!-- ======================================
+             NAVIGATION
+             ====================================== -->
+            <nav id="mainNav">
+                <!-- HOME -->
+                <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">
+                    <span class="nav-icon">⌂</span>
+                    <span>
+                        Home
+                    </span>
+                </a>
+                <!-- AI ASSISTANT -->
+                <a href="{{ url_for('ai_assistant') }}"
+                    class="{% if request.endpoint == 'ai_assistant' %}active{% endif %}">
+                    <span class="nav-icon">✦</span>
+                    <span>
+                        AI Assistant
+                    </span>
+                </a>
+                <!-- INDIA SERVICES -->
+                <a href="{{ url_for('india_services') }}"
+                    class="{% if request.endpoint == 'india_services' %}active{% endif %}">
+                    <span class="nav-icon">🇮🇳</span>
+                    <span>
+                        India Services
+                    </span>
+                </a>
+                <!-- KNOWLEDGE BASE -->
+                <a href="{{ url_for('knowledge_base') }}"
+                    class="{% if request.endpoint == 'knowledge_base' %}active{% endif %}">
+                    <span class="nav-icon">▤</span>
+                    <span>
+                        Knowledge Base
+                    </span>
+                </a>
+
+            </nav>
+
+            <!-- ======================================
+             SIDEBAR BOTTOM
+             ====================================== -->
+            <div class="bottom">
+                <div class="india-badge">
+                    🇮🇳
+                    <span>
+                        Built for India
+                        <small>
+                            Multilingual AI
+                        </small>
+                    </span>
+                </div>
+                <div class="user">
+                    <b>
+                        {{ session.get("username", "U")[0]|upper }}
+                    </b>
+                    <span>
+                        {{ session.get("username", "User") }}
+                        <small>
+                            Personal workspace
+                        </small>
+                    </span>
+                    <a href="{{ url_for('logout') }}" class="settings-icon" title="Logout" >
+
+                        ⇥
+
+                    </a>
+                </div>
+            </div>
+        </aside>
+        <!-- ==========================================
+         MAIN CONTENT
+         ========================================== -->
+        <main>
+            <!-- TOP HEADER -->
+            <header>
+                <button class="hamb" id="hamb" type="button">
+                    ☰
+                </button>
+                <span id="crumb">
+                    {% block page_title %}
+                    SAARTHI AI
+                    {% endblock %}
+                </span>
+                <span class="header-icon">
+                    ◐
+                </span>
+            </header>
+            <!-- ======================================
+             PAGE CONTENT
+             Child templates inject content here
+             ====================================== -->
+            <div id="page-root">
+                {% block content %}
+                {% endblock %}
+            </div>
+        </main>
+    </div>
+    <!-- GLOBAL TOAST -->
+    <div id="toast"></div>
+    <!-- ==========================================
+     SHARED JS
+     ========================================== -->
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+    <!-- ==========================================
+     PAGE SPECIFIC JS
+     ========================================== -->
+    {% block page_js %}
+    {% endblock %}
+</body>
+
+</html>

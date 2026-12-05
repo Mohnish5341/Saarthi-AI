@@ -1,0 +1,619 @@
+{% extends "index.html" %}
+
+{% block page_title %}
+India Services
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/india_services.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="india-hero">
+    <div class="india-hero-content">
+        <span class="section-label">
+            INDIA FOCUSED
+        </span>
+
+        <h1>
+            India Services
+        </h1>
+
+        <p>
+            Discover government schemes, education opportunities,
+            jobs, agriculture support, financial services and
+            citizen services.
+        </p>
+
+        <div class="service-search">
+            <input
+                type="text"
+                id="serviceSearch"
+                placeholder="Search schemes, services, jobs, scholarships..."
+            >
+
+            <button type="button"
+                    id="searchBtn">
+                Search
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="service-categories">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">
+                EXPLORE
+            </span>
+
+            <h2>
+                Indian Services
+            </h2>
+        </div>
+
+        <span id="serviceCount">
+            6 categories
+        </span>
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category-card"
+             data-category="schemes">
+
+            <div class="category-icon">
+                🏛️
+            </div>
+
+            <h3>
+                Government Schemes
+            </h3>
+
+            <p>
+                Find central and state government schemes,
+                benefits and eligibility information.
+            </p>
+
+            <span>
+                Explore →
+            </span>
+
+        </div>
+
+        <div class="category-card"
+             data-category="education">
+
+            <div class="category-icon">
+                🎓
+            </div>
+
+            <h3>
+                Education
+            </h3>
+
+            <p>
+                Scholarships, exams, education resources
+                and student opportunities.
+            </p>
+
+            <span>
+                Explore →
+            </span>
+
+        </div>
+
+        <div class="category-card"
+             data-category="jobs">
+
+            <div class="category-icon">
+                💼
+            </div>
+
+            <h3>
+                Jobs & Careers
+            </h3>
+
+            <p>
+                Government jobs, career resources,
+                exams and employment opportunities.
+            </p>
+
+            <span>
+                Explore →
+            </span>
+
+        </div>
+
+        <div class="category-card"
+             data-category="agriculture">
+
+            <div class="category-icon">
+                🌾
+            </div>
+
+            <h3>
+                Agriculture
+            </h3>
+
+            <p>
+                Farmer schemes, subsidies, agriculture
+                support and related services.
+            </p>
+
+            <span>
+                Explore →
+            </span>
+
+        </div>
+
+        <div class="category-card"
+             data-category="finance">
+
+            <div class="category-icon">
+                💰
+            </div>
+
+            <h3>
+                Finance
+            </h3>
+
+            <p>
+                Loans, financial schemes, banking
+                information and useful calculators.
+            </p>
+
+            <span>
+                Explore →
+            </span>
+
+        </div>
+
+        <div class="category-card"
+             data-category="citizen">
+
+            <div class="category-icon">
+                🪪
+            </div>
+
+            <h3>
+                Citizen Services
+            </h3>
+
+            <p>
+                Aadhaar, PAN, passport, certificates
+                and other citizen services.
+            </p>
+
+            <span>
+                Explore →
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="popular-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">
+                POPULAR
+            </span>
+
+            <h2>
+                Popular Government Schemes
+            </h2>
+        </div>
+
+        <select id="schemeFilter">
+            <option value="all">
+                All
+            </option>
+
+            <option value="agriculture">
+                Agriculture
+            </option>
+
+            <option value="finance">
+                Finance
+            </option>
+
+            <option value="housing">
+                Housing
+            </option>
+
+            <option value="health">
+                Health
+            </option>
+        </select>
+
+    </div>
+
+    <div id="schemeGrid"
+         class="scheme-grid">
+
+        <article class="scheme-card"
+                 data-category="agriculture"
+                 data-search="pm kisan agriculture farmer income support">
+
+            <div class="scheme-top">
+                <span class="scheme-tag">
+                    Agriculture
+                </span>
+
+                <span class="scheme-level">
+                    Central
+                </span>
+            </div>
+
+            <h3>
+                PM-KISAN
+            </h3>
+
+            <p>
+                Income support scheme for eligible farmer
+                families across India.
+            </p>
+
+            <div class="scheme-info">
+                <span>
+                    Ministry
+                </span>
+
+                <strong>
+                    Ministry of Agriculture
+                </strong>
+            </div>
+
+            <button type="button"
+                    class="view-scheme"
+                    data-scheme="pm-kisan">
+                View Details →
+            </button>
+
+        </article>
+
+        <article class="scheme-card"
+                 data-category="finance"
+                 data-search="pm mudra loan business finance micro enterprise">
+
+            <div class="scheme-top">
+                <span class="scheme-tag">
+                    Finance
+                </span>
+
+                <span class="scheme-level">
+                    Central
+                </span>
+            </div>
+
+            <h3>
+                PM MUDRA Yojana
+            </h3>
+
+            <p>
+                Provides institutional credit support to
+                micro and small businesses.
+            </p>
+
+            <div class="scheme-info">
+                <span>
+                    Category
+                </span>
+
+                <strong>
+                    Business & Finance
+                </strong>
+            </div>
+
+            <button type="button"
+                    class="view-scheme"
+                    data-scheme="pm-mudra">
+                View Details →
+            </button>
+
+        </article>
+
+        <article class="scheme-card"
+                 data-category="housing"
+                 data-search="pmay housing home house urban rural">
+
+            <div class="scheme-top">
+                <span class="scheme-tag">
+                    Housing
+                </span>
+
+                <span class="scheme-level">
+                    Central
+                </span>
+            </div>
+
+            <h3>
+                PMAY
+            </h3>
+
+            <p>
+                Housing support initiative aimed at improving
+                access to affordable housing.
+            </p>
+
+            <div class="scheme-info">
+                <span>
+                    Category
+                </span>
+
+                <strong>
+                    Housing
+                </strong>
+            </div>
+
+            <button type="button"
+                    class="view-scheme"
+                    data-scheme="pmay">
+                View Details →
+            </button>
+
+        </article>
+
+        <article class="scheme-card"
+                 data-category="finance"
+                 data-search="pm svanidhi street vendors loan business">
+
+            <div class="scheme-top">
+                <span class="scheme-tag">
+                    Finance
+                </span>
+
+                <span class="scheme-level">
+                    Central
+                </span>
+            </div>
+
+            <h3>
+                PM SVANidhi
+            </h3>
+
+            <p>
+                Credit support scheme designed for
+                street vendors across India.
+            </p>
+
+            <div class="scheme-info">
+                <span>
+                    Category
+                </span>
+
+                <strong>
+                    Micro Business
+                </strong>
+            </div>
+
+            <button type="button"
+                    class="view-scheme"
+                    data-scheme="pm-svanidhi">
+                View Details →
+            </button>
+
+        </article>
+
+        <article class="scheme-card"
+                 data-category="health"
+                 data-search="pm jay health insurance healthcare ayushman bharat">
+
+            <div class="scheme-top">
+                <span class="scheme-tag">
+                    Health
+                </span>
+
+                <span class="scheme-level">
+                    Central
+                </span>
+            </div>
+
+            <h3>
+                Ayushman Bharat PM-JAY
+            </h3>
+
+            <p>
+                Government health protection scheme for
+                eligible beneficiary families.
+            </p>
+
+            <div class="scheme-info">
+                <span>
+                    Category
+                </span>
+
+                <strong>
+                    Healthcare
+                </strong>
+            </div>
+
+            <button type="button"
+                    class="view-scheme"
+                    data-scheme="pm-jay">
+                View Details →
+            </button>
+
+        </article>
+
+        <article class="scheme-card"
+                 data-category="agriculture"
+                 data-search="kisan credit card agriculture farmer credit">
+
+            <div class="scheme-top">
+                <span class="scheme-tag">
+                    Agriculture
+                </span>
+
+                <span class="scheme-level">
+                    Central
+                </span>
+            </div>
+
+            <h3>
+                Kisan Credit Card
+            </h3>
+
+            <p>
+                Credit facility designed to support farmers
+                with agricultural and related financial needs.
+            </p>
+
+            <div class="scheme-info">
+                <span>
+                    Category
+                </span>
+
+                <strong>
+                    Agriculture Finance
+                </strong>
+            </div>
+
+            <button type="button"
+                    class="view-scheme"
+                    data-scheme="kcc">
+                View Details →
+            </button>
+
+        </article>
+
+    </div>
+
+    <div id="noResults"
+         class="no-results">
+
+        <h3>
+            No services found
+        </h3>
+
+        <p>
+            Try another search or category.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="india-ai-section">
+
+    <div class="india-ai-content">
+
+        <span class="section-label">
+            OPTIONAL AI
+        </span>
+
+        <h2>
+            Need help understanding a service?
+        </h2>
+
+        <p>
+            Use SAARTHI AI to explain eligibility,
+            documents, benefits or application procedures
+            in simple language.
+        </p>
+
+        <a href="{{ url_for('ai_assistant') }}"
+           class="ai-button">
+            Ask SAARTHI AI →
+        </a>
+
+    </div>
+
+</section>
+
+<div id="schemeModal"
+     class="scheme-modal">
+
+    <div class="modal-content">
+
+        <button type="button"
+                id="closeModal"
+                class="close-modal">
+            &times;
+        </button>
+
+        <span id="modalCategory"
+              class="scheme-tag">
+        </span>
+
+        <h2 id="modalTitle">
+        </h2>
+
+        <p id="modalDescription">
+        </p>
+
+        <div class="modal-details">
+
+            <div>
+                <span>
+                    Ministry
+                </span>
+
+                <strong id="modalMinistry">
+                </strong>
+            </div>
+
+            <div>
+                <span>
+                    Eligibility
+                </span>
+
+                <strong id="modalEligibility">
+                </strong>
+            </div>
+
+            <div>
+                <span>
+                    Benefits
+                </span>
+
+                <strong id="modalBenefits">
+                </strong>
+            </div>
+
+            <div>
+                <span>
+                    Documents
+                </span>
+
+                <strong id="modalDocuments">
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <a id="officialLink"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="official-button">
+                Official Website ↗
+            </a>
+
+            <a id="askAiLink"
+               href="{{ url_for('ai_assistant') }}"
+               class="secondary-button">
+                Ask AI About This
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/india_services.js') }}"></script>
+{% endblock %}

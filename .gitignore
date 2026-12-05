@@ -1,0 +1,36 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+myenv/
+venv/
+.venv/
+env/
+conda-meta/
+
+# Python bytecode & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# ChromaDB persistent vector store
+chromadb/
+
+# Temporary / uploaded / extracted files (if generated at runtime)
+uploads/
+temp/
+tmp/
+*.tmp
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json

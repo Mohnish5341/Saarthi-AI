@@ -1,0 +1,142 @@
+{% extends "index.html" %}
+{% block page_title %}
+Home
+{% endblock %}
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+{% block content %}
+<div class="home-page">
+    <!-- ==========================================
+         HERO
+         ========================================== -->
+    <section class="home-hero">
+        <div class="hero-content">
+            <div class="hero-label">
+                🇮🇳 AI FOR EVERY INDIAN
+            </div>
+            <h1>
+                Your intelligent
+                <span>
+                    SAARTHI
+                </span>
+                for everyday India.
+            </h1>
+            <p>
+                Ask questions, understand documents,
+                discover government schemes, search
+                knowledge and get things done with AI.
+            </p>
+            <!-- SEARCH -->
+            <form class="home-search"
+                  id="homeSearchForm">
+                <span class="search-icon">
+                    ⌕
+                </span>
+                <input
+                    type="text"
+                    id="homeInput"
+                    placeholder="Ask SAARTHI anything..."
+                    autocomplete="off"
+                >
+                <button type="submit">
+                    Ask AI →
+                </button>
+            </form>
+        </div>
+        <!-- HERO VISUAL -->
+        <div class="hero-visual">
+            <div class="hero-sun">
+                ☼
+            </div>
+            <div class="hero-floating-card">
+                <div class="namaste">
+                    नमस्ते
+                </div>
+                <div>
+                    Your AI companion
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==========================================
+         FEATURES
+         ========================================== -->
+    <section class="features-section">
+        <div class="section-header">
+            <div>
+                <div class="section-label">
+                    SAARTHI PLATFORM
+                </div>
+                <h2>
+                    What can SAARTHI do?
+                </h2>
+                <p>
+                    Everything you need,
+                    connected in one AI platform.
+                </p>
+            </div>
+        </div>
+        <div class="feature-grid">
+            <!-- AI ASSISTANT -->
+            <a href="{{ url_for('ai_assistant') }}"
+               class="feature-card assistant-card">
+                <div class="feature-icon">
+                    ✦
+                </div>
+                <h3>
+                    AI Assistant
+                </h3>
+                <p>
+                    Chat, ask questions, use voice
+                    and get intelligent answers in
+                    multiple languages.
+                </p>
+                <span>
+                    Open Assistant →
+                </span>
+            </a>
+            <!-- INDIA SERVICES -->
+            <a href="{{ url_for('india_services') }}"
+               class="feature-card services-card">
+                <div class="feature-icon">
+                    🇮🇳
+                </div>
+                <h3>
+                    India Services
+                </h3>
+                <p>
+                    Explore schemes, education,
+                    jobs, agriculture, finance
+                    and citizen services.
+                </p>
+                <span>
+                    Explore Services →
+                </span>
+            </a>
+            <!-- KNOWLEDGE BASE -->
+            <a href="{{ url_for('knowledge_base') }}"
+               class="feature-card knowledge-card">
+                <div class="feature-icon">
+                    ◈
+                </div>
+                <h3>
+                    Knowledge Base
+                </h3>
+                <p>
+                    Build your own RAG knowledge base
+                    using documents, embeddings
+                    and ChromaDB.
+                </p>
+                <span>
+                    Manage Knowledge →
+                </span>
+            </a>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

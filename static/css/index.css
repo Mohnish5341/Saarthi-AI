@@ -1,0 +1,354 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    --saffron: #F28C28;
+    --saffron-dark: #D96F14;
+    --green: #168A4A;
+    --green-dark: #0F6E3A;
+    --navy: #172B4D;
+    --ink: #172033;
+    --muted: #687386;
+    --cream: #FFFDF8;
+    --paper: #FFFFFF;
+    --line: #E8E1D5;
+    --soft-saffron: #FFF3E5;
+    --soft-green: #EAF7EF;
+    --shadow: 0 12px 35px rgba(39, 35, 25, .08);
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #fffdf8 0%,
+        #f8faf7 48%,
+        #f5f8fc 100%
+    );
+    color: var(--ink);
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .28;
+    background-image: radial-gradient(
+        circle at 20px 20px,
+        rgba(242, 140, 40, .09) 1.5px,
+        transparent 1.6px
+    );
+    background-size: 40px 40px;
+    z-index: -1;
+}
+button,
+input,
+select {
+    font: inherit;
+}
+button {
+    cursor: pointer;
+    border: 0;
+}
+/* ==========================================
+   APP
+   ========================================== */
+.app-shell {
+    min-height: 100vh;
+}
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+#sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 252px;
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid var(--line);
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    box-shadow: 8px 0 30px rgba(35, 30, 20, .035);
+}
+#sidebar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--saffron) 0 33.33%,
+        #fff 33.33% 66.66%,
+        var(--green) 66.66%
+    );
+}
+/* ==========================================
+   BRAND
+   ========================================== */
+.brand {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    margin: 0 10px 25px;
+}
+.brand > b {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(
+        145deg,
+        var(--saffron),
+        var(--saffron-dark)
+    );
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    box-shadow: 0 6px 15px rgba(242, 140, 40, .25);
+}
+.brand > span {
+    display: flex;
+    flex-direction: column;
+}
+.brand strong {
+    font-size: 18px;
+    letter-spacing: 1.3px;
+    color: var(--navy);
+}
+.brand small {
+    color: #8A8174;
+    margin-top: 2px;
+}
+/* ==========================================
+   NEW CONVERSATION
+   ========================================== */
+.new {
+    width: 100%;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 13px;
+    border-radius: 11px;
+    background: linear-gradient(
+        135deg,
+        var(--navy),
+        #24466f
+    );
+    color: #fff;
+    margin-bottom: 20px;
+    box-shadow: 0 7px 16px rgba(23, 43, 77, .14);
+}
+/* ==========================================
+   NAVIGATION
+   IMPORTANT:
+   We use <a>, not <button>
+   ========================================== */
+#mainNav {
+    display: grid;
+    gap: 5px;
+}
+#mainNav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    text-align: left;
+    background: transparent;
+    color: #697383;
+    border-radius: 10px;
+    transition: .2s;
+    text-decoration: none;
+}
+#mainNav a .nav-icon {
+    width: 20px;
+    text-align: center;
+}
+#mainNav a.active {
+    background: linear-gradient(
+        90deg,
+        var(--soft-saffron),
+        #fff
+    );
+    color: var(--saffron-dark);
+    font-weight: 700;
+    border-left: 3px solid var(--saffron);
+}
+#mainNav a:hover {
+    background: #f8f5ef;
+    color: var(--navy);
+}
+/* ==========================================
+   SIDEBAR BOTTOM
+   ========================================== */
+.bottom {
+    margin-top: auto;
+}
+.india-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 9px;
+    margin-bottom: 7px;
+    color: var(--navy);
+    font-size: 20px;
+}
+.india-badge > span {
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+}
+.india-badge small {
+    font-weight: 400;
+    color: #8C918E;
+    margin-top: 2px;
+}
+.user {
+    border-top: 1px solid var(--line);
+    padding: 15px 6px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.user > b {
+    background: linear-gradient(
+        145deg,
+        var(--soft-saffron),
+        var(--soft-green)
+    );
+    color: var(--green-dark);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+}
+.user > span {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    flex: 1;
+}
+.user small {
+    color: #8C918E;
+    margin-top: 2px;
+}
+
+.user .settings-icon {
+    flex: none;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 20px;
+    transition: .2s;
+}
+
+.user .settings-icon:hover {
+    color: var(--saffron-dark);
+}
+/* ==========================================
+   MAIN
+   ========================================== */
+main {
+    margin-left: 252px;
+    min-height: 100vh;
+}
+/* ==========================================
+   HEADER
+   ========================================== */
+header {
+    height: 66px;
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    color: #707B8B;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+.hamb {
+    display: none;
+    background: none;
+    font-size: 22px;
+}
+.header-icon {
+    color: var(--green);
+}
+/* ==========================================
+   PAGE ROOT
+   ========================================== */
+#page-root {
+    min-height: calc(100vh - 66px);
+}
+/* ==========================================
+   SHARED PAGE LABELS
+   ========================================== */
+.section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: var(--green-dark);
+}
+/* ==========================================
+   TOAST
+   ========================================== */
+#toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: linear-gradient(
+        135deg,
+        var(--navy),
+        #24466f
+    );
+    color: #fff;
+    padding: 11px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: .2s;
+    pointer-events: none;
+    z-index: 30;
+    box-shadow: 0 10px 25px rgba(23, 43, 77, .2);
+}
+#toast.show {
+    opacity: 1;
+    transform: none;
+}
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 850px) {
+    #sidebar {
+        transform: translateX(-100%);
+        transition: .2s;
+    }
+    #sidebar.open {
+        transform: translateX(0);
+    }
+    main {
+        margin-left: 0;
+    }
+    .hamb {
+        display: block;
+    }
+}
+@media (max-width: 560px) {
+    header {
+        padding: 0 16px;
+    }
+}

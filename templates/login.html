@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SAARTHI AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="logo">
+                S
+            </div>
+
+            <h1>
+                SAARTHI AI
+            </h1>
+
+            <p class="subtitle">
+                AI for Bharat
+            </p>
+
+            <p class="description">
+                Your multilingual AI assistant for
+                information, documents and services.
+            </p>
+
+            <!-- GOOGLE SIGN IN -->
+
+            <div
+                id="g_id_onload"
+                data-client_id="{{ google_client_id }}"
+                data-callback="handleGoogleCredential"
+                data-auto_prompt="false">
+            </div>
+
+            <div
+                class="g_id_signin"
+                data-type="standard"
+                data-size="large"
+                data-theme="outline"
+                data-text="signin_with"
+                data-shape="rectangular"
+                data-logo_alignment="left">
+            </div>
+
+            <div class="login-footer">
+                <span>🇮🇳</span>
+                Built for India
+            </div>
+
+        </div>
+
+    </div>
+
+   <script>
+
+    async function handleGoogleCredential(response) {
+
+        try {
+
+            const result = await fetch(
+                "{{ url_for('google_login') }}",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        credential: response.credential
+                    })
+                }
+            );
+
+            if (result.redirected) {
+                window.location.href = result.url;
+                return;
+            }
+
+            const data = await result.json();
+
+            alert(data.error || "Google login failed");
+
+        } catch (error) {
+
+            console.error("Google login error:", error);
+
+            alert("Unable to sign in with Google.");
+        }
+    }
+
+</script>
+    <script
+        src="https://accounts.google.com/gsi/client"
+        async
+        defer>
+    </script>
+
+</body>
+
+</html>
